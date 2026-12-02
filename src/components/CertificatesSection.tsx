@@ -100,6 +100,85 @@ const CERTIFICATES: Certificate[] = [
   },
 ]
 
+interface VerifiedCredential {
+  title: string
+  subtitle: string
+  issuer: string
+  badge: string
+  issueDate: string
+  credentialId: string
+  meta: string
+  accentColor: string
+  verifyUrl?: string
+  skills: string[]
+  description: string
+}
+
+const VERIFIED_CERTIFICATES: VerifiedCredential[] = [
+  {
+    title: "CS201: Elementary Data Structures",
+    subtitle: "Saylor University · IACET Accredited Provider",
+    issuer: "Saylor University",
+    badge: "SAYLOR UNIVERSITY",
+    issueDate: "Nov 16, 2026",
+    credentialId: "4044238922ST",
+    meta: "36 Hours · Grade: 93.55%",
+    accentColor: "#1A2438",
+    skills: ["Data Structures", "Algorithms", "3.6 CEUs", "IACET Accredited"],
+    description: "Completed Saylor University's 36-hour IACET-accredited CS201 course with a 93.55% grade, covering foundational data structures and algorithmic problem solving.",
+  },
+  {
+    title: "CS403: Introduction to Modern Database Systems",
+    subtitle: "Saylor University · IACET Accredited Provider",
+    issuer: "Saylor University",
+    badge: "SAYLOR UNIVERSITY",
+    issueDate: "Oct 20, 2026",
+    credentialId: "5155865483ST",
+    meta: "29 Hours · Grade: 84.00%",
+    accentColor: "#193323",
+    skills: ["Database Systems", "Relational Modeling", "2.9 CEUs", "IACET Accredited"],
+    description: "Completed Saylor University's 29-hour IACET-accredited CS403 course with an 84.00% grade, focusing on relational database architecture, querying, and data management.",
+  },
+  {
+    title: "Introduction to Microprocessors",
+    subtitle: "Authorized by Arm Ltd · Offered via Coursera",
+    issuer: "Arm Ltd",
+    badge: "ARM · COURSERA",
+    issueDate: "Sep 19, 2026",
+    credentialId: "91T0U78SW4L9",
+    meta: "Arm Ltd · Coursera",
+    accentColor: "#2B2335",
+    verifyUrl: "https://coursera.org/verify/91T0U78SW4L9",
+    skills: ["Microprocessors", "Computer Architecture", "Arm Hardware", "Low-Level Systems"],
+    description: "Authorized by Arm Ltd and offered through Coursera, covering microprocessor architecture, instruction execution, and embedded hardware fundamentals.",
+  },
+  {
+    title: "Engineering Reports and Research Publishing",
+    subtitle: "Course 2025CSET202 · Bennett University via Coursera",
+    issuer: "Bennett University",
+    badge: "BENNETT · COURSERA",
+    issueDate: "Sep 27, 2026",
+    credentialId: "2FM6YNNKNNJI",
+    meta: "Bennett University · Coursera",
+    accentColor: "#3F231B",
+    verifyUrl: "https://coursera.org/verify/2FM6YNNKNNJI",
+    skills: ["Technical Writing", "Research Publishing", "Engineering Reports", "2025CSET202"],
+    description: "Authorized by Bennett University (School of CSET) via Coursera, focused on structured engineering documentation, technical reporting, and research publication standards.",
+  },
+  {
+    title: "Machine Learning with MATLAB",
+    subtitle: "MathWorks Training Services · Self-Paced Course",
+    issuer: "MathWorks",
+    badge: "MATHWORKS",
+    issueDate: "Sep 24, 2025",
+    credentialId: "MATHWORKS-ML-25",
+    meta: "100% Completion",
+    accentColor: "#372719",
+    skills: ["Machine Learning", "MATLAB", "Predictive Modeling", "Classification"],
+    description: "Achieved 100% completion of MathWorks' self-paced training course on applied machine learning workflows, feature engineering, and predictive modeling in MATLAB.",
+  },
+]
+
 export default function CertificatesSection() {
   const pinContainerRef = useRef<HTMLDivElement>(null)
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null)
@@ -338,59 +417,54 @@ export default function CertificatesSection() {
         </div>
       </div>
 
-      {/* ── Complete Verification Ledger (Below the pinned scroll experience) ── */}
+      {/* ── Verified Certificates & Credentials (Below the pinned project shelf) ── */}
       <div className="max-w-7xl mx-auto py-16 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-[#151412]/15">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#151412]/15 pb-4 mb-8 gap-2">
           <div>
             <h3 className="font-['Instrument_Serif'] text-2xl sm:text-3xl text-[#151412]">
-              Complete Project Ledger &amp; Engineering Specs
+              Verified Certificates &amp; Technical Credentials
             </h3>
             <p className="text-xs text-[#151412]/60 font-mono mt-1">
-              Full specification of engineered systems, machine learning pipelines, and interactive platforms.
+              Accredited coursework and industry certifications across data structures, databases, microprocessors, ML, and research.
             </p>
           </div>
           <span className="text-xs font-mono uppercase tracking-widest text-[#151412]/50">
-            5 Curated Volumes
+            5 Verified Credentials
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {CERTIFICATES.map((cert, idx) => (
+          {VERIFIED_CERTIFICATES.map((cert) => (
             <div
               key={cert.credentialId}
-              onClick={() => setActiveBookIndex(idx)}
-              className={`p-6 bg-[#EEEAE3] border rounded-xl transition-all duration-300 flex flex-col justify-between cursor-pointer ${
-                idx === activeBookIndex
-                  ? "border-[#151412] shadow-md bg-[#E9E4DC]"
-                  : "border-[#151412]/15 hover:border-[#151412]/40"
-              }`}
+              className="p-6 bg-[#EEEAE3] border border-[#151412]/15 hover:border-[#151412]/40 rounded-xl transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span 
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span
                     className="px-2.5 py-1 rounded text-[10px] font-mono uppercase tracking-wider font-semibold border"
-                    style={{ 
-                      backgroundColor: `${cert.coverColor}15`, 
-                      borderColor: `${cert.coverColor}30`,
-                      color: cert.coverColor 
+                    style={{
+                      backgroundColor: `${cert.accentColor}15`,
+                      borderColor: `${cert.accentColor}30`,
+                      color: cert.accentColor,
                     }}
                   >
-                    {cert.label}
+                    {cert.badge}
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono text-[#151412]/40">
-                      Volume 0{idx + 1}
+                    <span className="text-[11px] font-mono text-[#151412]/50">
+                      {cert.issueDate}
                     </span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        handleOpenReader(idx)
-                      }}
-                      className="px-2.5 py-0.5 rounded bg-[#151412] text-[#EEEAE3] hover:bg-black text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer shadow-sm active:scale-95"
-                    >
-                      Read Folio ↗
-                    </button>
+                    {cert.verifyUrl && (
+                      <a
+                        href={cert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-2.5 py-0.5 rounded bg-[#151412] text-[#EEEAE3] hover:bg-black text-[10px] font-mono uppercase tracking-wider transition-all shadow-sm active:scale-95"
+                      >
+                        Verify ↗
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -401,11 +475,9 @@ export default function CertificatesSection() {
                   {cert.subtitle}
                 </p>
 
-                {cert.description && (
-                  <p className="mt-3 text-xs text-[#151412]/75 leading-relaxed font-light">
-                    {cert.description}
-                  </p>
-                )}
+                <p className="mt-3 text-xs text-[#151412]/75 leading-relaxed font-light">
+                  {cert.description}
+                </p>
               </div>
 
               <div className="mt-6 pt-4 border-t border-[#151412]/10">
@@ -420,11 +492,11 @@ export default function CertificatesSection() {
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#151412]/50">
-                  <span>ID: {cert.credentialId}</span>
-                  <span className="text-emerald-700 font-medium flex items-center gap-1">
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#151412]/50 gap-2">
+                  <span className="truncate">ID: {cert.credentialId}</span>
+                  <span className="text-emerald-700 font-medium flex items-center gap-1 shrink-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block" />
-                    Verified Archive
+                    {cert.meta}
                   </span>
                 </div>
               </div>
@@ -435,13 +507,13 @@ export default function CertificatesSection() {
           <div className="p-6 bg-[#151412] text-[#EEEAE3] rounded-xl flex flex-col justify-between border border-[#151412]">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#EEEAE3]/60 block mb-2">
-                Engineering Synthesis
+                Credential Synthesis
               </span>
               <h4 className="font-['Instrument_Serif'] text-3xl italic text-[#EEEAE3] leading-tight">
-                Analytical Rigor &amp; Practical Execution
+                Continuous Learning &amp; Verified Rigor
               </h4>
               <p className="mt-3 text-xs text-[#EEEAE3]/70 font-light leading-relaxed">
-                Bridging university academic excellence in Artificial Intelligence with production-ready AI/ML pipelines (<strong>ForeSite</strong>), environmental platforms (<strong>Terraverify</strong>), and community executive leadership at the <strong>Indian Blockchain Fraternity</strong>.
+                Complementing my B.Tech CSE (AI) track at Bennett University with IACET-accredited coursework in <strong>Data Structures</strong> &amp; <strong>Database Systems</strong>, hardware fundamentals from <strong>Arm</strong>, and applied ML training with <strong>MathWorks</strong>.
               </p>
             </div>
 
