@@ -109,6 +109,7 @@ interface VerifiedCredential {
   credentialId: string
   meta: string
   accentColor: string
+  imageSrc: string
   verifyUrl?: string
   skills: string[]
   description: string
@@ -124,6 +125,7 @@ const VERIFIED_CERTIFICATES: VerifiedCredential[] = [
     credentialId: "4044238922ST",
     meta: "36 Hours · Grade: 93.55%",
     accentColor: "#1A2438",
+    imageSrc: "./certificates/saylor-cs201.png",
     skills: ["Data Structures", "Algorithms", "3.6 CEUs", "IACET Accredited"],
     description: "Completed Saylor University's 36-hour IACET-accredited CS201 course with a 93.55% grade, covering foundational data structures and algorithmic problem solving.",
   },
@@ -136,6 +138,7 @@ const VERIFIED_CERTIFICATES: VerifiedCredential[] = [
     credentialId: "5155865483ST",
     meta: "29 Hours · Grade: 84.00%",
     accentColor: "#193323",
+    imageSrc: "./certificates/saylor-cs403.png",
     skills: ["Database Systems", "Relational Modeling", "2.9 CEUs", "IACET Accredited"],
     description: "Completed Saylor University's 29-hour IACET-accredited CS403 course with an 84.00% grade, focusing on relational database architecture, querying, and data management.",
   },
@@ -148,6 +151,7 @@ const VERIFIED_CERTIFICATES: VerifiedCredential[] = [
     credentialId: "91T0U78SW4L9",
     meta: "Arm Ltd · Coursera",
     accentColor: "#2B2335",
+    imageSrc: "./certificates/arm-microprocessors.png",
     verifyUrl: "https://coursera.org/verify/91T0U78SW4L9",
     skills: ["Microprocessors", "Computer Architecture", "Arm Hardware", "Low-Level Systems"],
     description: "Authorized by Arm Ltd and offered through Coursera, covering microprocessor architecture, instruction execution, and embedded hardware fundamentals.",
@@ -161,6 +165,7 @@ const VERIFIED_CERTIFICATES: VerifiedCredential[] = [
     credentialId: "2FM6YNNKNNJI",
     meta: "Bennett University · Coursera",
     accentColor: "#3F231B",
+    imageSrc: "./certificates/bennett-engineering-reports.png",
     verifyUrl: "https://coursera.org/verify/2FM6YNNKNNJI",
     skills: ["Technical Writing", "Research Publishing", "Engineering Reports", "2025CSET202"],
     description: "Authorized by Bennett University (School of CSET) via Coursera, focused on structured engineering documentation, technical reporting, and research publication standards.",
@@ -174,6 +179,7 @@ const VERIFIED_CERTIFICATES: VerifiedCredential[] = [
     credentialId: "MATHWORKS-ML-25",
     meta: "100% Completion",
     accentColor: "#372719",
+    imageSrc: "./certificates/matlab-ml.jpg",
     skills: ["Machine Learning", "MATLAB", "Predictive Modeling", "Classification"],
     description: "Achieved 100% completion of MathWorks' self-paced training course on applied machine learning workflows, feature engineering, and predictive modeling in MATLAB.",
   },
@@ -187,6 +193,7 @@ export default function CertificatesSection() {
   const [activeBookIndex, setActiveBookIndex] = useState(0)
   const [selectedBookIndex, setSelectedBookIndex] = useState(0)
   const [isReaderOpen, setIsReaderOpen] = useState(false)
+  const [inspectedCertIndex, setInspectedCertIndex] = useState<number | null>(null)
   const lastIndexRef = useRef(-1)
 
   const handleOpenReader = (index: number) => {
@@ -417,97 +424,101 @@ export default function CertificatesSection() {
         </div>
       </div>
 
-      {/* ── Verified Certificates & Credentials (Below the pinned project shelf) ── */}
+      {/* ── Hall of Achievements: Framed Certifications Gallery ── */}
       <div className="max-w-7xl mx-auto py-16 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-[#151412]/15">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#151412]/15 pb-4 mb-8 gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#151412]/15 pb-4 mb-10 gap-2">
           <div>
-            <h3 className="font-['Instrument_Serif'] text-2xl sm:text-3xl text-[#151412]">
-              Verified Certificates &amp; Technical Credentials
+            <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.22em] text-[#151412]/50 block mb-1.5">
+              Hall of Achievements · Verified Credentials
+            </span>
+            <h3 className="font-['Instrument_Serif'] text-3xl sm:text-4xl text-[#151412]">
+              Certifications Gallery
             </h3>
             <p className="text-xs text-[#151412]/60 font-mono mt-1">
-              Accredited coursework and industry certifications across data structures, databases, microprocessors, ML, and research.
+              Click any framed certificate to inspect it in full resolution.
             </p>
           </div>
           <span className="text-xs font-mono uppercase tracking-widest text-[#151412]/50">
-            5 Verified Credentials
+            5 Framed Credentials
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {VERIFIED_CERTIFICATES.map((cert) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {VERIFIED_CERTIFICATES.map((cert, idx) => (
             <div
               key={cert.credentialId}
-              className="p-6 bg-[#EEEAE3] border border-[#151412]/15 hover:border-[#151412]/40 rounded-xl transition-all duration-300 flex flex-col justify-between"
+              onClick={() => setInspectedCertIndex(idx)}
+              className="group p-4 bg-[#F7F4EE] border border-[#151412]/15 hover:border-[#151412]/50 rounded-2xl transition-all duration-300 flex flex-col justify-between cursor-pointer shadow-[0_8px_24px_rgba(21,20,18,0.06)] hover:shadow-[0_16px_36px_rgba(21,20,18,0.12)] hover:-translate-y-1"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
+                {/* Framed Certificate Image */}
+                <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-white border border-[#151412]/15 shadow-inner mb-4">
+                  <img
+                    src={cert.imageSrc}
+                    alt={`${cert.title} — ${cert.issuer}`}
+                    loading="lazy"
+                    className="w-full h-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-[#151412]/0 group-hover:bg-[#151412]/10 transition-colors flex items-end justify-end p-2.5">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-full bg-[#151412] text-[#EEEAE3] text-[10px] font-mono uppercase tracking-wider shadow-md">
+                      Inspect ↗
+                    </span>
+                  </div>
+                </div>
+
+                {/* Plaque Header */}
+                <div className="flex items-center justify-between gap-2 mb-2">
                   <span
-                    className="px-2.5 py-1 rounded text-[10px] font-mono uppercase tracking-wider font-semibold border"
+                    className="px-2 py-0.5 rounded text-[9px] font-mono uppercase tracking-wider font-semibold border"
                     style={{
-                      backgroundColor: `${cert.accentColor}15`,
-                      borderColor: `${cert.accentColor}30`,
+                      backgroundColor: `${cert.accentColor}12`,
+                      borderColor: `${cert.accentColor}28`,
                       color: cert.accentColor,
                     }}
                   >
                     {cert.badge}
                   </span>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono text-[#151412]/50">
-                      {cert.issueDate}
-                    </span>
-                    {cert.verifyUrl && (
-                      <a
-                        href={cert.verifyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-2.5 py-0.5 rounded bg-[#151412] text-[#EEEAE3] hover:bg-black text-[10px] font-mono uppercase tracking-wider transition-all shadow-sm active:scale-95"
-                      >
-                        Verify ↗
-                      </a>
-                    )}
-                  </div>
+                  <span className="text-[10px] font-mono text-[#151412]/50">
+                    {cert.issueDate}
+                  </span>
                 </div>
 
-                <h4 className="font-['Instrument_Serif'] text-2xl text-[#151412] leading-snug">
+                <h4 className="font-['Instrument_Serif'] text-xl sm:text-2xl text-[#151412] leading-snug">
                   {cert.title}
                 </h4>
-                <p className="mt-1 text-xs text-[#151412]/70 font-mono font-medium">
+                <p className="mt-0.5 text-[11px] text-[#151412]/65 font-mono">
                   {cert.subtitle}
-                </p>
-
-                <p className="mt-3 text-xs text-[#151412]/75 leading-relaxed font-light">
-                  {cert.description}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#151412]/10">
-                <div className="flex flex-wrap gap-1.5 mb-3">
-                  {cert.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2 py-0.5 rounded bg-[#151412]/5 text-[10px] text-[#151412]/75 font-mono"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#151412]/50 gap-2">
-                  <span className="truncate">ID: {cert.credentialId}</span>
-                  <span className="text-emerald-700 font-medium flex items-center gap-1 shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block" />
-                    {cert.meta}
-                  </span>
-                </div>
+              {/* Plaque Footer */}
+              <div className="mt-4 pt-3 border-t border-[#151412]/10 flex items-center justify-between text-[10px] font-mono text-[#151412]/60 gap-2">
+                <span className="text-emerald-700 font-medium flex items-center gap-1 truncate">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block shrink-0" />
+                  {cert.meta}
+                </span>
+                {cert.verifyUrl ? (
+                  <a
+                    href={cert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="px-2.5 py-0.5 rounded-full bg-[#151412] text-[#EEEAE3] hover:bg-black text-[10px] font-mono uppercase tracking-wider transition-all shrink-0"
+                  >
+                    Verify ↗
+                  </a>
+                ) : (
+                  <span className="text-[#151412]/45 shrink-0">ID: {cert.credentialId}</span>
+                )}
               </div>
             </div>
           ))}
 
-          {/* Academic & Engineering Standing Summary Card */}
-          <div className="p-6 bg-[#151412] text-[#EEEAE3] rounded-xl flex flex-col justify-between border border-[#151412]">
+          {/* Hall of Achievements Summary Plaque */}
+          <div className="p-6 bg-[#151412] text-[#EEEAE3] rounded-2xl flex flex-col justify-between border border-[#151412] shadow-[0_8px_24px_rgba(21,20,18,0.12)]">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#EEEAE3]/60 block mb-2">
-                Credential Synthesis
+                Hall of Achievements
               </span>
               <h4 className="font-['Instrument_Serif'] text-3xl italic text-[#EEEAE3] leading-tight">
                 Continuous Learning &amp; Verified Rigor
@@ -526,6 +537,90 @@ export default function CertificatesSection() {
           </div>
         </div>
       </div>
+
+      {/* ── Certificate Lightbox Modal ── */}
+      {inspectedCertIndex !== null && VERIFIED_CERTIFICATES[inspectedCertIndex] && (
+        <div
+          onClick={() => setInspectedCertIndex(null)}
+          className="fixed inset-0 z-50 bg-[#0A0908]/90 backdrop-blur-md flex flex-col items-center justify-between p-4 sm:p-8"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-5xl flex items-center justify-between gap-4 py-2 px-4 rounded-full bg-[#1A1815] border border-[#EEEAE3]/15 text-[#EEEAE3]"
+          >
+            <div className="flex items-center gap-2.5 truncate">
+              <span className="px-2 py-0.5 rounded bg-[#EEEAE3]/10 font-mono text-[10px] uppercase tracking-wider">
+                {VERIFIED_CERTIFICATES[inspectedCertIndex].badge}
+              </span>
+              <span className="font-mono text-xs truncate">
+                {VERIFIED_CERTIFICATES[inspectedCertIndex].title}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              {VERIFIED_CERTIFICATES[inspectedCertIndex].verifyUrl && (
+                <a
+                  href={VERIFIED_CERTIFICATES[inspectedCertIndex].verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-mono uppercase tracking-wider transition-colors"
+                >
+                  Verify ↗
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => setInspectedCertIndex(null)}
+                className="px-3 py-1 rounded-full bg-[#EEEAE3]/15 hover:bg-[#EEEAE3] hover:text-[#151412] text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                Close ✕
+              </button>
+            </div>
+          </div>
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="my-auto max-w-4xl w-full flex items-center justify-center"
+          >
+            <img
+              src={VERIFIED_CERTIFICATES[inspectedCertIndex].imageSrc}
+              alt={VERIFIED_CERTIFICATES[inspectedCertIndex].title}
+              className="max-h-[74vh] w-auto rounded-xl shadow-[0_24px_60px_rgba(0,0,0,0.7)] border border-[#EEEAE3]/15 bg-white"
+            />
+          </div>
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md flex items-center justify-between gap-3 py-2 px-4 rounded-full bg-[#1A1815] border border-[#EEEAE3]/15 text-[#EEEAE3] font-mono text-[11px]"
+          >
+            <button
+              type="button"
+              onClick={() =>
+                setInspectedCertIndex(
+                  (inspectedCertIndex - 1 + VERIFIED_CERTIFICATES.length) %
+                    VERIFIED_CERTIFICATES.length
+                )
+              }
+              className="px-3 py-1 rounded-full border border-[#EEEAE3]/20 hover:border-[#EEEAE3] cursor-pointer"
+            >
+              ← Prev
+            </button>
+            <span className="text-[#EEEAE3]/60">
+              {inspectedCertIndex + 1} / {VERIFIED_CERTIFICATES.length}
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                setInspectedCertIndex(
+                  (inspectedCertIndex + 1) % VERIFIED_CERTIFICATES.length
+                )
+              }
+              className="px-3 py-1 rounded-full border border-[#EEEAE3]/20 hover:border-[#EEEAE3] cursor-pointer"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Real 3D Physical Book Lift-Out & Page Flipping Stage */}
       <Physical3DBookViewer
